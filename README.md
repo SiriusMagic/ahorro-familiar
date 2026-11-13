@@ -101,7 +101,7 @@ bash supabase/pruebas/ejecutar.sh   # 40 comprobaciones: nadie se aprueba solo, 
 
 El mismo recorrido `yarn test:e2e` también funciona contra Supabase si defines `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.
 
-GitHub las ejecuta en cada cambio. Las actualizaciones menores de Dependabot se fusionan solas cuando las pruebas pasan.
+GitHub las ejecuta en cada cambio.
 
 ## Licencia
 
