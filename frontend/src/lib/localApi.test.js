@@ -1,6 +1,6 @@
 // Pruebas del servidor simulado de AhorroFamiliar (usuarios, pagos y préstamos por votación).
 import { beforeEach, describe, expect, it } from "vitest";
-import axios, { resetLocalData } from "./localApi";
+import axios, { DEFAULT_ADMIN, resetLocalData } from "./localApi";
 
 let store = {};
 globalThis.window = {
@@ -116,5 +116,27 @@ describe("pagos y préstamos", () => {
     expect((await admin.post(`/api/loans/${loan._id}/vote`, { vote: "for" })).data.status).toBe("active");
     const s = (await beto.get("/api/users/me/summary")).data;
     expect(s.debt).toBe(50);
+  });
+});
+
+describe("cuenta por defecto", () => {
+  beforeEach(() => { store = {}; resetLocalData(); });
+
+  it("sin administrador se entra con la cuenta por defecto y es administrador activo", async () => {
+    const a = await login(DEFAULT_ADMIN.email, DEFAULT_ADMIN.password);
+    const me = (await a.get("/api/auth/me")).data;
+    expect(me.role).toBe("admin");
+    expect(me.status).toBe("active");
+    // Quien se registra después espera aprobación.
+    expect((await anon.post("/api/auth/register", { email: "e@x.com", password: "pw", name: "Eva" })).data.status).toBe("pending");
+  });
+
+  it("con otra contraseña no entra", async () => {
+    expect((await fails(anon.post("/api/auth/login", { email: DEFAULT_ADMIN.email, password: "otra" }))).status).toBe(401);
+  });
+
+  it("si alguien ya es administrador, la cuenta por defecto no existe", async () => {
+    await anon.post("/api/auth/register", { email: "f@x.com", password: "pw", name: "Fer" });
+    expect((await fails(anon.post("/api/auth/login", { email: DEFAULT_ADMIN.email, password: DEFAULT_ADMIN.password }))).status).toBe(401);
   });
 });

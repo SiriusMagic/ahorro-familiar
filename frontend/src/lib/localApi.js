@@ -5,8 +5,10 @@
 // préstamos aprobados por votación. Los datos se guardan en localStorage, así que
 // todos los usuarios comparten este navegador (la computadora hace de servidor).
 //
-// Diferencia con el original: no hay administrador predefinido. El PRIMER usuario
-// que se registra queda como administrador activo.
+// Cuenta por defecto: mientras nadie sea administrador, se entra con DEFAULT_ADMIN
+// (correo y contraseña de abajo) y esa cuenta queda como administrador activo. Si en
+// cambio alguien se registra primero, esa persona es el administrador y la cuenta por
+// defecto deja de existir. Cambia la contraseña por defecto en Socios › Restablecer.
 //
 // Expone la misma interfaz que una instancia de axios (get/post + defaults.headers).
 
@@ -14,6 +16,8 @@ const STORAGE_KEY = "ahorro-familiar-db-v1";
 const TOKEN_PREFIX = "local.";
 const LOCK_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
+/** La cuenta con la que se entra la primera vez (solo modo local, solo sin administrador). */
+export const DEFAULT_ADMIN = { email: "admin@ahorro.app", password: "Ahorro2026", name: "Administrador" };
 const VALID_PURPOSES = ["vanidad", "salud", "educacion", "emergencia", "negocio", "otro"];
 
 // ---------- Base de datos ----------
@@ -177,7 +181,7 @@ const routes = [
     const email = String(body.email || "").trim().toLowerCase();
     if (!email || !body.password || !body.name) fail(400, "Completa nombre, correo y contraseña");
     if (db.users.some((u) => u.email === email)) fail(400, "Este correo ya esta registrado");
-    const isFirst = db.users.length === 0;
+    const isFirst = !db.users.some((u) => u.role === "admin");
     const { salt, hash } = await makePasswordHash(body.password);
     const user = {
       _id: newId(), email, password_hash: hash, password_salt: salt, name: String(body.name).trim(),
@@ -196,6 +200,13 @@ const routes = [
     if (attempt && attempt.count >= LOCK_ATTEMPTS) {
       if (new Date() < new Date(attempt.locked_until)) fail(429, "Demasiados intentos. Intenta en 15 minutos.");
       delete db.login_attempts[email];
+    }
+    if (email === DEFAULT_ADMIN.email && !db.users.some((u) => u.role === "admin" || u.email === email)) {
+      const { salt, hash } = await makePasswordHash(DEFAULT_ADMIN.password);
+      db.users.push({
+        _id: newId(), email, password_hash: hash, password_salt: salt, name: DEFAULT_ADMIN.name,
+        cedula: "", phone: "", role: "admin", status: "active", created_at: nowIso(),
+      });
     }
     const user = db.users.find((u) => u.email === email);
     if (!user || !(await checkPassword(user, String(body.password || "")))) {

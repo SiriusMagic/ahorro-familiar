@@ -3,6 +3,8 @@ import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LanguageContext";
 import Logo from "@/components/Logo";
 import { Eye, EyeOff, LogIn, UserPlus } from "lucide-react";
+import { usingSupabase } from "@/lib/api";
+import { DEFAULT_ADMIN } from "@/lib/localApi";
 
 export default function LoginPage() {
   const { login, register, formatError } = useAuth();
@@ -56,6 +58,11 @@ export default function LoginPage() {
             {mode === "login" ? t("login_subtitle") : t("register_subtitle")}
           </p>
 
+          {mode === "login" && !usingSupabase && (
+            <div className="bg-slate-50 text-slate-600 text-sm rounded-xl p-3 mb-4 border border-slate-200" data-testid="default-account">
+              {t("default_account")} <b>{DEFAULT_ADMIN.email}</b> · <b>{DEFAULT_ADMIN.password}</b>
+            </div>
+          )}
           {error && <div className="bg-rose-50 text-rose-700 text-sm rounded-xl p-3 mb-4 border border-rose-200" data-testid="auth-error">{error}</div>}
           {success && <div className="bg-emerald-50 text-emerald-700 text-sm rounded-xl p-3 mb-4 border border-emerald-200" data-testid="auth-success">{success}</div>}
 
