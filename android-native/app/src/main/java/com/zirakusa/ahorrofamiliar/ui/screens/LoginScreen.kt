@@ -39,6 +39,7 @@ fun LoginScreen(
             value = email,
             onValueChange = { email = it; errorMessage = null },
             label = { Text("Email") },
+            placeholder = { Text("admin") },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
