@@ -1,6 +1,5 @@
 package com.zirakusa.ahorrofamiliar.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -21,7 +20,7 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun AhorroFamiliarTheme(
-    darkTheme: Boolean = isSystemInDarkMode(),
+    darkTheme: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

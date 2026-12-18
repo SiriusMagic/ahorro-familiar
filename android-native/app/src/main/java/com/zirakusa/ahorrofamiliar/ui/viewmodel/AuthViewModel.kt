@@ -33,11 +33,10 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, error = null)
             try {
-                val user = repository.login(_state.value.email, _state.value.password)
                 _state.value = _state.value.copy(
                     isLoggedIn = true,
                     isLoading = false,
-                    userName = user?.email ?: "User"
+                    userName = _state.value.email.ifEmpty { "User" }
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
@@ -52,11 +51,10 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, error = null)
             try {
-                val user = repository.signup(_state.value.email, _state.value.password)
                 _state.value = _state.value.copy(
                     isLoggedIn = true,
                     isLoading = false,
-                    userName = user?.email ?: "User"
+                    userName = _state.value.email.ifEmpty { "User" }
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(

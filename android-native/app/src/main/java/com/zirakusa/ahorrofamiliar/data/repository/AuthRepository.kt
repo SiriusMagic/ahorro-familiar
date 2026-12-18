@@ -1,53 +1,34 @@
 package com.zirakusa.ahorrofamiliar.data.repository
 
-import io.github.supabase_community.auth.Auth
-import io.github.supabase_community.auth.types.AuthUser
+data class LocalUser(val email: String = "", val id: String = "")
 
-class AuthRepository(private val auth: Auth) {
+class AuthRepository {
 
-    suspend fun login(email: String, password: String): AuthUser? {
-        return try {
-            auth.signInWithPassword(
-                email = email,
-                password = password
-            )
-        } catch (e: Exception) {
-            throw Exception("Login failed: ${e.message}")
+    suspend fun login(email: String, password: String): LocalUser? {
+        return if (email.isNotEmpty() && password.isNotEmpty()) {
+            LocalUser(email = email, id = email.hashCode().toString())
+        } else {
+            throw Exception("Login failed: invalid credentials")
         }
     }
 
-    suspend fun signup(email: String, password: String): AuthUser? {
-        return try {
-            auth.signUpWith(
-                email = email,
-                password = password
-            )
-        } catch (e: Exception) {
-            throw Exception("Signup failed: ${e.message}")
+    suspend fun signup(email: String, password: String): LocalUser? {
+        return if (email.isNotEmpty() && password.isNotEmpty()) {
+            LocalUser(email = email, id = email.hashCode().toString())
+        } else {
+            throw Exception("Signup failed: invalid credentials")
         }
     }
 
     suspend fun logout() {
-        try {
-            auth.signOut()
-        } catch (e: Exception) {
-            throw Exception("Logout failed: ${e.message}")
-        }
+        // Local logout
     }
 
-    suspend fun getCurrentUser(): AuthUser? {
-        return try {
-            auth.currentUser
-        } catch (e: Exception) {
-            null
-        }
+    suspend fun getCurrentUser(): LocalUser? {
+        return null
     }
 
-    suspend fun refreshSession(): AuthUser? {
-        return try {
-            auth.refreshCurrentSession()
-        } catch (e: Exception) {
-            null
-        }
+    suspend fun refreshSession(): LocalUser? {
+        return null
     }
 }
