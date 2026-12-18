@@ -114,3 +114,12 @@ En resumen: cualquiera puede usar, copiar, modificar y distribuir este código, 
 ## Seguridad
 
 ¿Encontraste una vulnerabilidad? Lee [`SECURITY.md`](./SECURITY.md) y repórtala de forma privada.
+
+## App Android
+
+`android-native/` es la misma web empaquetada dentro de la app (sin internet; los datos quedan en el teléfono).
+Para generar el APK: `bash android-native/tools/copy-web.sh` y luego `cd android-native && ./gradlew :app:assembleRelease`.
+
+**Cuenta por defecto (modo local):** mientras nadie sea administrador se entra con `admin@ahorro.app` y la contraseña
+`Ahorro2026`; esa cuenta queda como administrador. Cámbiala en Socios › Restablecer contraseña. Si alguien se registra
+antes, esa persona es la administradora y la cuenta por defecto ya no existe.
