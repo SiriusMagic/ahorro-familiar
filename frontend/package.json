@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.2",
+    "@supabase/supabase-js": "^2.121.0",
     "lucide-react": "^1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -20,13 +20,13 @@
   },
   "devDependencies": {
     "@eslint/js": "^10",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@vitejs/plugin-react": "^6",
     "eslint": "^10",
     "eslint-plugin-react-hooks": "^7",
-    "globals": "^17.14.0",
-    "postcss": "^8.5.32",
+    "globals": "^17.15.1",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.3.3",
     "vite": "^8",
     "vitest": "^5.1.2"
